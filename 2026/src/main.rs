@@ -1,0 +1,20 @@
+use anyhow::Result;
+use argh::FromArgs;
+
+mod day1;
+
+fn main() -> Result<()> {
+    let App { day } = argh::from_env();
+    match day {
+        0 => anyhow::bail!("day number starts from 1"),
+        1 => day1::run(),
+        _ => anyhow::bail!("unknown day"),
+    }
+}
+
+/// AOC 2026
+#[derive(FromArgs)]
+struct App {
+    #[argh(positional)]
+    day: usize,
+}

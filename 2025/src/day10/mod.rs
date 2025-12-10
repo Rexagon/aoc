@@ -74,6 +74,8 @@ pub fn run() -> Result<()> {
         solver_part1.minimize(&total_presses);
         solver_part2.minimize(&total_presses);
 
+        println!("{solver_part2}");
+
         anyhow::ensure!(
             solver_part1.check(&[]) == SatResult::Sat,
             "unsatisfied part1"
@@ -92,6 +94,8 @@ pub fn run() -> Result<()> {
             let res = model_part2.get_const_interp(x).unwrap().as_i64().unwrap();
             result_part2 += res;
         }
+
+        break;
     }
 
     println!("part1: {result_part1}");
